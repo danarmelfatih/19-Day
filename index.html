@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#f8bbd0">
+    <title>Happy Birthday</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="image/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="image/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="image/favicon-16x16.png">
+    <link rel="manifest" href="image/site.webmanifest">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- Page 1: Start Screen -->
+    <div class="page active" id="page1">
+        <div class="hearts-center">
+            <div class="heart"></div>
+            <div class="heart"></div>
+            <div class="heart"></div>
+        </div>
+        <button class="btn-primary" onclick="nextPage()">Start Over ❤</button>
+    </div>
+
+    <!-- Page 2: Welcome -->
+    <div class="page" id="page2">
+        <h1 class="title">Happy Birthday ❤</h1>
+        <div class="cute-image">
+            <img src="gif/page1.gif" alt="cute bear">
+        </div>
+        <p class="emoticon">(o●_●o)</p>
+        <p class="subtitle">Click the next button!! ❤</p>
+        <button class="btn-primary" onclick="nextPage()">Next!! ^w^</button>
+    </div>
+
+    <!-- Page 3: Code Input -->
+    <div class="page" id="page3">
+        <h1 class="title">Happy Birthday ❤</h1>
+        <div class="cute-image">
+            <img src="gif/page2.gif" alt="cute bear">
+        </div>
+        <p class="emoticon">(o●_●o)</p>
+        <p class="subtitle">Enter the secret code! ❤</p>
+        <div class="code-input">
+            <input type="tel" inputmode="numeric" pattern="[0-9]*" id="codeInput" placeholder="Enter code..." maxlength="8" autocomplete="off">
+            <p class="error-message" id="errorMsg"></p>
+        </div>
+        <button class="btn-primary" onclick="checkCode()">Submit</button>
+    </div>
+
+    <!-- Page 4: Photo Gallery -->
+    <div class="page" id="page4">
+        <h1 class="title-red">Our Memories :3 🏅</h1>
+        <div class="photo-gallery">
+            <div class="photo-item">
+                <img src="image/foto-1.webp" alt="Memory 1">
+            </div>
+            <div class="photo-item">
+                <img src="image/foto-2.webp" alt="Memory 2">
+            </div>
+            <div class="photo-item">
+                <img src="image/foto-3.webp" alt="Memory 3">
+            </div>
+            <div class="photo-item">
+                <img src="image/foto-4.webp" alt="Memory 4">
+            </div>
+            <div class="photo-item">
+                <img src="image/foto-5.webp" alt="Memory 5">
+            </div>
+            <div class="photo-item">
+                <img src="image/foto-6.webp" alt="Memory 6">
+            </div>
+        </div>
+        <button class="btn-primary" onclick="nextPage()">Next 👉</button>
+    </div>
+
+    <!-- Page 5: Music -->
+    <div class="page" id="page5">
+        <h1 class="title-red">Our Song :3 🎵</h1>
+        
+        <!-- Audio Player with Album Art -->
+        <div class="audio-player">
+            <div class="album-art" id="albumArt">
+                <img src="gif/song.gif" alt="Album Art">
+            </div>
+            <audio id="audioPlayer" controls>
+                <!-- GANTI 'nama-lagu-anda.mp3' dengan nama file MP3 Anda -->
+                <source src="music/Bergema-selamanya.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+        </div>
+        
+        <div class="song-info">
+            <h3 class="song-title">Bergema Sampai Selamanya</h3>
+            <p class="song-artist">Nadhif Basalamah</p>
+            <p class="song-message">"Hai sayang, mau tau ga kenapa aku taruh lagu bergema sampai selama nya disini?.
+                inget ga kamu waktu kita baru deket, terus aku ajak kamu makan malam di Kenali, disitu kita foto-foto. Dan kamu
+                inget waktu itu kamu suruh aku post di instagram pake lagu ini, rasa nya lagu ini tu jadi saksi bisu buat aku,
+                kalau ternyata aku bisa bertemu dengan mu, terima kasih sudah hadir di dunia ini sayang💗💝💖💞💓"</p>
+        </div>
+        <button class="btn-primary" onclick="nextPage()">Next 👉</button>
+    </div>
+
+    <!-- Page 6: Envelope -->
+<div class="page" id="page6">
+    <div class="envelope-container">
+        <div class="envelope-wrapper">
+            <!-- Amplop -->
+            <div class="envelope-svg">
+                <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" width="300" height="200">
+                    <!-- Body amplop -->
+                    <rect x="0" y="20" width="300" height="180" rx="10" ry="10" fill="#f48fb1" stroke="#e91e63" stroke-width="3"/>
+                    <!-- Lipatan bawah kiri -->
+                    <polygon points="0,200 150,110 0,20" fill="#f8bbd0" stroke="#e91e63" stroke-width="2"/>
+                    <!-- Lipatan bawah kanan -->
+                    <polygon points="300,200 150,110 300,20" fill="#f8bbd0" stroke="#e91e63" stroke-width="2"/>
+                    <!-- Lipatan bawah -->
+                    <polygon points="0,200 300,200 150,110" fill="#fce4ec" stroke="#e91e63" stroke-width="2"/>
+                    <!-- Tutup amplop (flap atas) -->
+                    <polygon points="0,20 300,20 150,110" fill="#ec407a" stroke="#e91e63" stroke-width="2"/>
+                    <!-- Stempel hati -->
+                    <text x="150" y="155" text-anchor="middle" font-size="28">💌</text>
+                </svg>
+            </div>
+            <!-- Surat yang keluar dari amplop -->
+            <div class="letter-peek">
+                <div class="letter-paper">
+                    <p>💕 Dear You...</p>
+                    <div class="letter-lines">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <h2 class="envelope-title">I wrote a letter for you...</h2>
+    <button class="btn-primary" onclick="nextPage()">Next →</button>
+</div>
+
+    <!-- Page 7: Confirm Open -->
+    <div class="page" id="page7">
+        <h2 class="confirm-title">Do you want to open it?</h2>
+        <div class="cute-cat">
+            <img src="gif/page-akhir.gif" alt="cute cat">
+        </div>
+        <div class="button-group">
+            <button class="btn-primary" onclick="nextPage()">Open it</button>
+            <button class="btn-secondary" onclick="showSadMessage()">No ty</button>
+        </div>
+    </div>
+
+    <!-- Page 8: Letter -->
+    <div class="page" id="page8">
+        <h1 class="title-final">💕Happy Birthday <br>My Love</h1>
+        <div class="hearts-final">
+            <div class="heart-final"></div>
+            <div class="heart-final"></div>
+            <div class="heart-final"></div>
+        </div>
+        <div class="letter-container">
+            <div class="letter-content">
+                <p>Happy Birthday sayang🎂🎈🎉🧸🎀, Di hari yang spesial ini. Aku mau ngucapin banyak terima kasih sama kamu, terima kasih sudah hadir di dunia ini, terima kasih sudah hadir di sela-sela hidup aku, thank you for everything.
+                    Aku beruntung bangat bisa ketemu sama kamu, dan aku juga beruntung banget bisa jadi bagian dari hidupmu. Aku bener-bener bersyukur bangat sayang.
+                    Ga kerasa ya, hubungan kita sudah melewati banyak rintangan dan cobaan. Aku yakin di depan sana masih banyak banget cobaan, but I'm sure we can get through it together.
+                    Semoga di hari yang spesial ini, sayang jadi orang apa yang selama ini sayang ingikan, Semoga sayang sehat selalu, Panjang umur, diberikan kelancaran dan kemudahan di setiap urusannya,
+                    dan apa yang menjadi mimpi kamu selama ini semoga bisa terwujud satu demi satu ya sayang. Dan semoga juga aku selalu hadir di setiap prosesmu, baik senang, sedih, bahagia, duka.💕
+                    Terima kasih sudah menjadi rumah yang paling nyaman untukku.
+                    Sekali lagi, selamat ulang tahun, sayangku.
+                    I love you, today, tomorrow, and forever💝💝💍💍.</p>
+            </div>
+        </div>
+        <button class="btn-primary" onclick="restart()">Start Over ❤</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
